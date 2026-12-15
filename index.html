@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heat Analgesic – Prototype Analysis</title>
+<meta name="claude:search" content="Opens with a full-screen cover for Team 10118, Heat Analgesic (STEM High School for Boys, 6th of October) with a futuristic title, a thermometer, flowing red lines and the five team members; scrolling down reveals two options, Solution and Analysis. Interactive site for an insulated wall prototype: a Solution section with assembled and exploded 3D views, then an Analysis with four sections, each with a rotatable 3D model: heat flux prediction in a 3D house with fixed thermal resistance, solar radiation reflection versus emissivity for aluminium, EPS and unknown materials, optimizing the air gap thickness without convection, and EPS foam with water vapour humidity. Maroon and white design with sliders and live charts. Resembles a heat transfer and building insulation science fair demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--panel:rgba(255,255,255,.93);--text:#1a2030;--muted:#586178;--accent:#e0331f;--line:rgba(0,0,0,.15);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:"Times New Roman",Times,serif;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#panel{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));width:min(310px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 4px 20px rgba(0,0,0,.08);font-size:14px}
+h1{font-size:17px;margin:0 0 8px}
+.cap{font-size:11px;color:var(--muted);margin:8px 0 4px}
+.row{display:flex;justify-content:space-between;margin:10px 0 2px}input[type=range]{width:100%;accent-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.grid.p{grid-template-columns:repeat(3,1fr)}
+button{font-family:inherit;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 0;cursor:pointer;font-size:12px}
+button.pr{border-style:dashed}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.eq{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;line-height:1.7;font-family:"Times New Roman",Times,serif}
+.nm{font-family:"Times New Roman",Times,serif;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:6px}
+.big{font-size:19px;margin-top:8px;color:var(--accent)}
+@media (max-width:700px){#panel{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+
+#hd{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:54px;z-index:30;background:#6b0f12;color:#fff;display:flex;align-items:center;gap:14px;padding:0 14px;overflow-x:auto;box-sizing:border-box}
+.brand{display:flex;flex-direction:column;line-height:1.15;flex:none}.brand b{font-size:18px;letter-spacing:.08em}.brand span{font-size:11px;opacity:.8}
+#nav{display:flex;gap:6px;margin-left:auto;flex:none}
+#nav button{flex:none;color:#fff;border-color:rgba(255,255,255,.4);padding:7px 12px;font-size:13px}
+#nav button.on{background:#c1121f;border-color:#fff}
+.v{position:fixed;left:0;right:0;top:calc(54px + var(--sb,0px) + env(safe-area-inset-top,0px));bottom:0;display:none;overflow:auto;background:#fff}
+.v.on{display:block}
+#v1{overflow:hidden;background:none}
+#panel{--text:#fff;--muted:#f2c0c0;--line:rgba(255,255,255,.3);background:rgba(96,12,16,.96);color:#fff;top:calc(66px + var(--sb,0px) + env(safe-area-inset-top,0px))}
+#panel .big{color:#ffc2b8}#panel button.on{background:#d11a1a;border-color:#fff}
+#top{position:absolute;top:10px;left:334px;right:110px;display:flex;justify-content:center;gap:12px;z-index:6;pointer-events:none}
+#top>div{min-width:130px;background:rgba(255,255,255,.96);border:3px solid var(--c);border-radius:14px;padding:6px 16px;text-align:center;color:var(--c);box-shadow:0 3px 12px rgba(0,0,0,.1)}
+#top small{display:block;font-size:13px;font-weight:600}#top b{display:block;font-size:30px;line-height:1.2}
+@media (max-width:700px){#top{left:8px;right:8px;gap:6px}#top>div{min-width:0;flex:1;padding:4px 6px}#top b{font-size:20px}#top small{font-size:11px}}
+@media (max-width:700px){#panel{top:auto}.brand span{display:none}}
+.wrap{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:14px;padding:14px;max-width:1100px;margin:auto}
+.wrap>.card:first-child{grid-row:span 3}
+.card{background:#6b0f12;color:#fff;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.6}
+.card.w{background:#fff;color:#1a2030;border:1px solid #e6d2d2}
+.card h2{margin:0 0 8px;font-size:19px}
+.card label{display:flex;justify-content:space-between;margin-top:10px}
+.card input{width:100%;accent-color:#ff5a4a}
+.card .out{margin-top:12px;padding-top:8px;border-top:1px solid rgba(255,255,255,.3)}
+.card .eqs{font-size:15px;padding:6px 0}
+svg{width:100%;height:auto;display:block;font-family:"Times New Roman",Times,serif}
+@media (max-width:800px){.wrap{grid-template-columns:1fr}.wrap>.card:first-child{grid-row:auto}}
+.c3{width:100%;height:340px;display:block;touch-action:none;cursor:grab;border-radius:10px}.card input.nb{width:96px;text-align:right;background:#fff;color:#1a2030;border:0;border-radius:6px;padding:2px 6px;font-family:inherit;font-size:14px}.hl{display:flex;gap:10px;margin:8px 0}.hl>div{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:8px 10px;text-align:center}.hl small{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.05em}.hl b{font-size:30px;line-height:1.25}.bg{font-size:21px}.rt{display:flex;align-items:center;gap:8px}.pv{color:#fff;border:1px dashed rgba(255,255,255,.7);padding:2px 10px;font-size:14px;border-radius:8px}.pv:hover{background:rgba(255,255,255,.18)}.spin{position:absolute;top:22px;right:24px;z-index:5;background:rgba(255,255,255,.92);color:#6b0f12;border:1px solid #6b0f12;padding:5px 12px;font-size:13px;border-radius:8px}.spin:hover{background:#6b0f12;color:#fff}body{--sb:0px}body.an{--sb:42px}#sub{position:fixed;left:0;right:0;top:calc(54px + env(safe-area-inset-top,0px));height:42px;z-index:29;background:#8b1a1d;display:none;align-items:center;gap:6px;padding:0 14px;overflow-x:auto;box-sizing:border-box}body.an #sub{display:flex}#sub button{flex:none;color:#fff;border-color:rgba(255,255,255,.4);padding:6px 12px;font-size:13px}#sub button.on{background:#fff;color:#6b0f12;border-color:#fff}.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.sg{color:#fff;border-color:rgba(255,255,255,.5);padding:8px 0;font-size:14px}.sg.on{background:#fff;color:#6b0f12;border-color:#fff}.lg{display:flex;align-items:center;gap:8px;margin:4px 0}.lg i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.6);flex:none}.card ul{margin:6px 0 0 18px;padding:0}.card li{margin-bottom:6px}.card label.ck{justify-content:flex-start;gap:8px;align-items:center;cursor:pointer}.card label.lg{margin-top:4px}.card .ck input{width:auto;flex:none}
+/* landing */
+#lp{position:fixed;inset:0;z-index:100;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;scroll-behavior:smooth;background:#6b0f12;color:#fbe9ee;font-family:"Times New Roman",Times,serif;transition:opacity .6s ease,visibility .6s ease}
+#lp.out{opacity:0;visibility:hidden;pointer-events:none}
+.lps{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(40px + env(safe-area-inset-bottom,0px));box-sizing:border-box;overflow:hidden}
+#lp1{background:radial-gradient(ellipse at 50% 28%,#b9343f 0%,#932029 52%,#5e0b10 100%)}
+#lp2{background:linear-gradient(#5e0b10,#7a1218 45%,#5e0b10)}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lines path{fill:none;stroke:#ff2b2b;stroke-linecap:round;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+.lpc{position:relative;z-index:2;text-align:center;width:100%;max-width:1000px}
+.orb{font-family:Orbitron,"Segoe UI",Arial,sans-serif;text-transform:uppercase}
+.tn{display:inline-flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tn b{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:.14em;color:#fff}
+.tn span{border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 16px;font-size:clamp(11px,1.8vw,15px);letter-spacing:.06em;background:rgba(0,0,0,.18)}
+.ttl{margin:0;font-weight:900;font-size:clamp(44px,12.5vw,138px);line-height:1.02;letter-spacing:.05em;color:#fdeef1;text-shadow:0 4px 24px rgba(60,0,6,.45)}
+.ttl .thm{display:inline-block;height:.86em;width:.2em;margin:0 .03em;vertical-align:-.06em;overflow:visible}
+.sch{margin-top:22px;font-size:clamp(14px,2.2vw,20px);letter-spacing:.03em;opacity:.95}
+.sch b{font-weight:700}
+.mem{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.mem span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:7px 15px;font-size:clamp(13px,2vw,17px)}
+.kw{margin-top:20px;font-size:13px;opacity:.8;font-style:italic}
+.hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:2;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9;cursor:pointer;background:none;border:0;color:#fff;font-family:Orbitron,Arial,sans-serif}
+.hint i{display:block;width:14px;height:14px;margin:8px auto 0;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg);opacity:.5}50%{transform:translateY(8px) rotate(45deg);opacity:1}}
+.h2l{font-size:clamp(26px,5vw,46px);font-weight:800;letter-spacing:.1em;margin:0 0 8px}
+.sub2{opacity:.85;margin:0 0 30px;font-size:clamp(14px,2vw,18px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;max-width:900px;margin:0 auto}
+@media (max-width:720px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:22px 22px 20px;color:#fff;cursor:pointer;font-family:inherit;transition:transform .3s,box-shadow .3s,background .3s,border-color .3s}
+.opt:hover,.opt:focus-visible{transform:translateY(-6px);background:rgba(255,255,255,.13);border-color:#fff;box-shadow:0 14px 40px rgba(255,40,40,.28);outline:0}
+.opt svg{width:100%;height:120px;display:block;margin-bottom:14px}
+.opt h3{margin:0 0 6px;font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:.1em}
+.opt p{margin:0 0 14px;font-size:14.5px;line-height:1.55;opacity:.92}
+.opt u{display:inline-block;text-decoration:none;border:1px solid #fff;border-radius:999px;padding:6px 16px;font-size:13px;font-family:Orbitron,Arial,sans-serif;letter-spacing:.08em}
+.opt:hover u{background:#fff;color:#8b1a1d}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s ease}
+.vis .rv{opacity:1;transform:none}
+.vis .rv:nth-child(2){transition-delay:.15s}.vis .rv:nth-child(3){transition-delay:.3s}
+.brand{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.lines path,.hint i{animation:none}.rv{transition:none}#lp{scroll-behavior:auto}}
+
+.rc{display:contents}
+#homeBtn{flex:none;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:transparent}#homeBtn:hover{background:#fff;color:#6b0f12}
+</style>
+</head>
+<body>
+<header id="hd"><button type="button" id="homeBtn" title="Home page" aria-label="Home page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></button><div class="brand"><b>HEAT ANALGESIC</b><span>Team 10118 · STEM High School for Boys, 6th of October</span></div>
+<nav id="nav"><button data-v="v5" class="on">Solution</button><button data-v="an">Analysis</button></nav></header>
+<nav id="sub"><button data-v="v1" class="on">1 Prediction</button><button data-v="v2">2 Solar radiation</button><button data-v="v3">3 Air gap</button><button data-v="v4">4 EPS &amp; humidity</button></nav>
+<div class='v on' id='v5'><div class='wrap'><div class='card'><h2>Solution</h2><div>Insulated wall prototype: a plywood box inside a plywood box, with EPS, aluminium foil and an air gap between them (listed from the inner box outwards).</div><div class='seg'><button class='sg on' id='bA'>Assembled</button><button class='sg' id='bE'>Exploded</button></div><label><span>Transition</span><b id='trv'>0 %</b></label><input id='tr' type='range' min='0' max='100' value='0'><label class='ck'><input type='checkbox' id='au' checked><span>Automatic transition (5 s pause in each view)</span></label><div class='out'><label class='lg ck'><input type='checkbox' data-m='0'><i style='background:#b98a58'></i>Inner plywood · 5 mm</label><label class='lg ck'><input type='checkbox' data-m='1'><i style='background:#f5f4ef'></i>EPS · 2.7 cm · R = 0.7941</label><label class='lg ck'><input type='checkbox' data-m='2'><i style='background:#cdd2da'></i>Aluminium foil · 0.02 cm (drawn thicker)</label><label class='lg ck'><input type='checkbox' data-m='3'><i style='background:#9ccbff'></i>Air gap · 2 cm · R = 0.7051</label><label class='lg ck'><input type='checkbox' data-m='4'><i style='background:#8a5630'></i>Outer plywood · 5 mm</label><div style='font-size:12px;opacity:.85;margin-top:8px'>Tick a material to highlight it; the others turn transparent. Drag to rotate, scroll to zoom. Heights are not to scale.</div></div></div><div class='card w'><canvas id='c5' class='c3' style='height:440px'></canvas></div><div class='card w'><h2>Selection of prototype</h2><div>The prototype works by preventing the three heat-transfer mechanisms: conduction, convection and radiation. It consists of expanded polystyrene (EPS) attached to aluminium foil, plus an air gap.</div><ul><li><b>EPS:</b> its small pores stop air and liquids from moving through it, which prevents convection.</li><li><b>Aluminium foil:</b> its reflective surface reflects the solar radiation that reaches the wall, which prevents radiative heat transfer.</li><li><b>Air gap:</b> air has a poor thermal conductivity, so the gap reduces conduction between the solid layers.</li></ul><div>The prototype is built from a large box and a smaller box of 5 mm plywood, supported by wooden battens at the corners and bottom-middle of the large box walls. The insulation layer between them is 4.72 cm thick. From the inner box outwards it is: 2.7 cm of EPS attached to the inner box walls, a 0.02 cm aluminium sheet that takes the shape of the EPS strips and covers their outer faces, and a 2 cm air gap between the foil and the outer box. Joints are made by extending the EPS strips: each strip runs past the corner until it touches the outer wall, so the strips overlap in a pinwheel pattern. This closes the air gap at the corners so it cannot leak or circulate.</div></div><div class='card w'><h2>Design basis and calculations</h2><ul><li><b>Insulation thickness.</b> M. Fellah et al. give an optimum of 0.05 m of sisal fibre (k = 0.038 W/m·K) for Marrakech, whose climate is very similar to Cairo’s (Climate Data). Replacing 2 cm of it with an air gap gives 0.03 m of sisal fibre and 0.02 m of air.</li><li><b>EPS thickness.</b> Ohm’s thermal law: R = L / k. For equal resistance, L<sub>1</sub>/k<sub>1</sub> = L<sub>2</sub>/k<sub>2</sub>. With k<sub>EPS</sub> = 0.034 W/m·K (Mohamed Mostafa M. et al.): L<sub>EPS</sub> = 0.034 × 0.03 / 0.038 = 0.027 m = <b>2.7 cm</b>, so R<sub>EPS</sub> = 0.027 / 0.034 = <b>0.7941 m²·K/W</b>.</li><li><b>Air gap.</b> The optimal gap for aluminium foil is 2 cm (Pourghorban et al., 2020). Indoor temperature in Al-Asmarat is 31 °C (Ashraf Nessim) and the air pressure in Cairo is 1.016 bar (Meteonews), so k<sub>air</sub> = 0.028375 W/m·K (K. Stephan). R<sub>air gap</sub> = 0.02 / 0.028375 ≈ <b>0.7051 m²·K/W</b>.</li><li><b>Total.</b> ΣR = 0.7941 + 0.7051 = <b>1.4992 m²·K/W</b>, the value used in the Analysis.</li><li><b>Plywood.</b> BIGBAHN: 3–9 mm plywood is efficient for decorative uses. Only 3 mm and 5 mm are available locally, and 5 mm was chosen for higher tensile and moisture resistance (TEVEMA; Xuexia Zhang et al.: tensile strength increases with thickness).</li><li><b>Joints.</b> According to Giselher Beinbrech, joints separate the walls from each other, which prevents air-gap leakage and continuous air movement. According to G. Song, the thermal conductivity of air increases as the gap distance increases.</li></ul></div></div></div>
+<div id="v1" class="v"><canvas id="c"></canvas><button type="button" id="spin1" class="spin" style="top:12px;right:12px">⏸ Stop</button>
+<div id="top"><div style="--c:#d62a14"><small>Outdoor</small><b id="tO"></b></div><div style="--c:#1f6fd6"><small>Indoor</small><b id="tI"></b></div><div style="--c:#1a2030"><small>Heat flux q″</small><b id="tQ"></b></div></div>
+<div id="panel">
+  <h1>Heat flux through the house wall</h1>
+  <div class="cap">Measured ΔT (K)</div><div class="grid" id="gm"></div>
+  <div class="cap">Predicted ΔT (K)</div><div class="grid p" id="gp"></div>
+  <div class="row"><span>Temperature difference ΔT</span><b id="vT"></b></div><input id="sT" type="range" min="1" max="39" step="0.1">
+  <div class="row"><span>Heat flux q″</span><b id="vQ"></b></div><input id="sQ" type="range" min="0.67" max="26.01" step="0.01">
+  <div class="eq">
+    <div class="nm">Thermal resistance equation</div>
+    <div>R = d / k &nbsp;→&nbsp; ΣR = <b>1.4992</b> m²·K/W</div>
+    <div class="nm">Ohm’s thermal law</div>
+    <div>q″ = ΔT / ΣR</div>
+    <div class="big" id="res"></div>
+  </div>
+</div>
+</div>
+<div class="v" id="v2"><div class="wrap"><div class="card"><h2>2.0 Solar radiation reflection</h2><div class="eqs">α + ρ + τ = 1<br>Foil: τ = 0 → α + ρ = 1<br>ε = α = 1 − ρ<br>ε<sub>eff</sub> = 1 / [1/ε<sub>1</sub> + 1/ε<sub>2</sub> − 1]</div><div class="hl"><div><small>Aluminium</small><b>ε = 0.04</b></div><div><small>EPS</small><b>ε = 0.6</b></div></div><div>Test two unknown materials:</div><label><span>Unknown A, ε</span><b id="eav"></b></label><input id="ea" type="range" min="0.01" max="1" step="0.01" value="0.3"><label><span>Unknown B, ε</span><b id="ebv"></b></label><input id="eb" type="range" min="0.01" max="1" step="0.01" value="0.9"><div class="out" id="o2"></div></div><div class="card w"><canvas id="c2" class="c3"></canvas></div><div class="card w"><svg id="s2b"></svg></div></div></div>
+<div class="v" id="v3"><div class="wrap"><div class="card"><h2>3.0 Optimizing the air gap</h2><div class="eqs">Nu = 0.22 [Pr/(0.2+Pr) · Ra<sub>L</sub>]<sup>0.28</sup> (H/L)<sup>−1/4</sup><br>No convection: Nu = 1</div><div>Type any value in the boxes, or use the sliders. Tap the dashed value beside a box to use it.</div><label><span>Gap height H (cm)</span><span class="rt"><button type="button" class="pv" onclick="setGap('gh',9.2)">9.2</button><input class="nb" type="number" id="ghN" min="0" step="0.0001" value="9.2"></span></label><input id="gh" type="range" min="2" max="30" step="0.1" value="9.2"><label><span>Temperature difference ΔT across gap (K)</span><span class="rt"><button type="button" class="pv" onclick="setGap('gd',2.3)">2.3</button><input class="nb" type="number" id="gdN" min="0" step="0.0001" value="2.3"></span></label><input id="gd" type="range" min="0.1" max="40" step="0.01" value="2.3"><label><span>Gap thickness t (cm)</span><span class="rt"><button type="button" class="pv" onclick="setGap('gt',1.78)">1.78</button><input class="nb" type="number" id="gtN" min="0" step="0.0001" value="1.78"></span></label><input id="gt" type="range" min="0.1" max="6" step="0.01" value="1.78"><div class="out" id="o3"></div></div><div class="rc"><div class="card w"><canvas id="c3" class="c3"></canvas></div><div class="card w"><svg id="s3b"></svg></div><div class="card w"><svg id="s3c"></svg></div></div></div></div>
+<div class="v" id="v4"><div class="wrap"><div class="card"><h2>4.0 EPS and humidity</h2><div class="eqs">p<sub>v</sub> = RH · p<sub>sat</sub>(T)<br>g = (δ / µ) · Δp / L</div><label><span>Temperature T</span><b id="htv"></b></label><input id="ht" type="range" min="0" max="50" step="0.1" value="25.2"><label><span>Relative humidity, wet side</span><b id="hrv"></b></label><input id="hr" type="range" min="0" max="100" step="1" value="60"><label><span>Relative humidity, dry side</span><b id="hiv"></b></label><input id="hi" type="range" min="0" max="100" step="1" value="40"><label><span>EPS thickness L</span><b id="hlv"></b></label><input id="hl" type="range" min="5" max="100" step="1" value="10"><label><span>Vapour resistance factor µ</span><b id="hmv"></b></label><input id="hm" type="range" min="1" max="70" step="1" value="20"><div class="out" id="o4"></div></div><div class="card w"><canvas id="c4" class="c3"></canvas></div><div class="card w"><svg id="s4a"></svg></div><div class="card w"><svg id="s4b"></svg></div></div></div>
+
+<div id="lp">
+<section class="lps" id="lp1"><svg class="lines" id="ln1" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="lpc"><div class="tn orb"><b>10118</b><span>Grade 10 · 1st semester (2026–2027)</span></div>
+<h1 class="ttl orb">HEAT<br>ANALGES<svg class="thm" viewBox="0 0 24 100" aria-hidden="true"><rect x="7.5" y="2" width="9" height="80" rx="4.5" fill="none" stroke="#fdeef1" stroke-width="2"/><circle cx="12" cy="89" r="9" fill="#ff2b2b" stroke="#fdeef1" stroke-width="2"/><rect x="10.5" y="40" width="3" height="50" fill="#ff2b2b"><animate attributeName="y" values="46;14;46" dur="5s" repeatCount="indefinite"/><animate attributeName="height" values="44;76;44" dur="5s" repeatCount="indefinite"/></rect><g stroke="#fdeef1" stroke-width="1.5"><line x1="18" y1="14" x2="22" y2="14"/><line x1="18" y1="26" x2="22" y2="26"/><line x1="18" y1="38" x2="22" y2="38"/><line x1="18" y1="50" x2="22" y2="50"/><line x1="18" y1="62" x2="22" y2="62"/></g></svg>C</h1>
+<div class="sch"><b>STEM High School for Boys, 6th of October</b></div>
+<div class="mem"><span>Adam Mohammed</span><span>Hassan Mohammed</span><span>Mohammed Mostafa</span><span>Omar Ahmed</span><span>Yassin Mohammed</span></div>
+<div class="kw">Heat flux · air gap · emissivity · EPS · thermal resistance · humidity · convection</div></div>
+<button class="hint" type="button" id="lpHint">Scroll<i></i></button></section>
+<section class="lps" id="lp2"><svg class="lines" id="ln2" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="lpc"><h2 class="h2l orb rv">Explore the project</h2><p class="sub2 rv">Choose where to start.</p>
+<div class="opts"><button type="button" class="opt rv" data-go="v5"><svg viewBox="0 0 320 120" aria-hidden="true"><g stroke="#fff" stroke-width="1.5"><rect x="40" y="14" width="26" height="92" fill="#b98a58"/><rect x="66" y="14" width="62" height="92" fill="#f5f4ef"/><rect x="128" y="14" width="6" height="92" fill="#cdd2da"/><rect x="134" y="14" width="46" height="92" fill="#9ccbff" fill-opacity=".45"/><rect x="180" y="14" width="26" height="92" fill="#b98a58"/></g><g stroke="#ff4b3a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 40 C10 30 20 50 30 40"/><path d="M0 70 C10 60 20 80 30 70"/><path d="M216 40 C226 30 236 50 246 40" stroke-width="1.6"/><path d="M216 70 C226 60 236 80 246 70" stroke-width="1.6"/></g><text x="262" y="62" fill="#fff" font-size="13" font-family="Times New Roman,serif">EPS · foil</text><text x="262" y="80" fill="#fff" font-size="13" font-family="Times New Roman,serif">air gap</text></svg><h3 class="orb">Solution</h3><p>The insulated wall prototype: plywood, EPS, aluminium foil and an air gap, in an assembled and an exploded 3D view.</p><u>OPEN →</u></button>
+<button type="button" class="opt rv" data-go="an"><svg viewBox="0 0 320 120" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M30 10 V104 H300"/></g><g fill="#ff6a58"><rect x="52" y="44" width="32" height="60"/><rect x="104" y="64" width="32" height="40"/><rect x="156" y="82" width="32" height="22"/><rect x="208" y="30" width="32" height="74"/></g><path d="M40 30 C90 20 150 90 230 50 S290 30 296 24" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/></svg><h3 class="orb">Analysis</h3><p>Four analyses with live 3D models: heat flux prediction, solar radiation, the air gap and EPS with humidity.</p><u>OPEN →</u></button></div></div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const R=1.4992;
+const D=[{dT:39,o:65.8,i:26.8},{dT:24.1,o:50.5,i:26.4},{dT:18.1,o:43.5,i:25.4},{dT:13.5,o:38.5,i:25},{dT:10.6,o:35.8,i:25.2},
+ {dT:9,p:1},{dT:8,p:1},{dT:7,p:1}];
+D.forEach(r=>{if(r.p){r.i=25.2;r.o=+(25.2+r.dT).toFixed(1)}});
+const $=id=>document.getElementById(id);
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xffffff);
+const cam=new THREE.PerspectiveCamera(45,1,.1,100);
+let th=.7,ph=.95,rad=12.5;
+function placeCam(){cam.position.set(rad*Math.sin(ph)*Math.sin(th),.3+rad*Math.cos(ph),rad*Math.sin(ph)*Math.cos(th));cam.lookAt(0,.3,0)}
+scene.add(new THREE.AmbientLight(0xffffff,.85));
+const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(4,8,5);scene.add(dl);
+
+// textures
+function tex(rx,ry,draw){const c=document.createElement('canvas');c.width=c.height=128;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t}
+const epsT=tex(3,2,x=>{x.fillStyle='#f5f4ef';x.fillRect(0,0,128,128);for(let i=0;i<320;i++){x.fillStyle='rgba(170,170,160,'+(.25+Math.random()*.35)+')';x.beginPath();x.arc(Math.random()*128,Math.random()*128,.8+Math.random()*2,0,7);x.fill()}});
+const woodT=tex(2,1,x=>{x.fillStyle='#8a5630';x.fillRect(0,0,128,128);for(let i=0;i<46;i++){x.strokeStyle='rgba(50,25,8,'+(.12+Math.random()*.2)+')';x.lineWidth=1+Math.random()*1.5;const y=Math.random()*128;x.beginPath();x.moveTo(0,y);x.lineTo(128,y+(Math.random()-.5)*6);x.stroke()}});
+const mWood=new THREE.MeshStandardMaterial({map:woodT,roughness:.85});
+const mEPS=new THREE.MeshStandardMaterial({map:epsT,roughness:1});
+const mFoil=new THREE.MeshStandardMaterial({color:0xcdd2da,metalness:.85,roughness:.3});
+const mAir=new THREE.MeshStandardMaterial({color:0x9ccbff,transparent:true,opacity:.28,depthWrite:false});
+const edge=new THREE.LineBasicMaterial({color:0x2a2f3a,transparent:true,opacity:.35});
+
+// geometry (house: open top, with floor)
+const Hc=1.5,tw=.07,wA=.4,wE=.54,tf=.02,HH=2.0;
+const a0=Hc,a1=a0+tw,a2=a1+wE,a3=a2+tf,a4=a3+wA,a5=a4+tw;
+const layers=[[a0,a1,mWood],[a1,a2,mEPS],[a2,a3,mFoil],[a3,a4,mAir],[a4,a5,mWood]];
+function box(w,h,d,m,x,y,z){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.add(new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry),edge));scene.add(b)}
+layers.forEach(([a,b,m],k)=>{const th=b-a,mid=(a+b)/2;if(k>0&&k<4){const q=a4,e=a1,L=q+e;box(L,HH,th,m,(e-q)/2,0,mid);box(th,HH,L,m,-mid,0,(e-q)/2);box(L,HH,th,m,(q-e)/2,0,-mid);box(th,HH,L,m,mid,0,(q-e)/2);return}
+  [1,-1].forEach(n=>{box(th,HH,2*b,m,n*mid,0,0);box(2*a,HH,th,m,0,0,n*mid)})});
+box(2*a5,.14,2*a5,mWood,0,-HH/2-.07,0);
+const g=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshBasicMaterial({color:0xf0f2f5}));
+g.rotation.x=-Math.PI/2;g.position.y=-HH/2-.15;scene.add(g);
+
+// heat flux waves: bold outside, thin inside, shown on the two walls facing the viewer
+const sh={uT:{value:0}};
+const fluxWaves=[],wallG={};
+const WL=a5+1.5-(a0-.9),WC=((a5+1.5)+(a0-.9))/2;
+const yO=-WL/2+1.5,yI=-WL/2+(a5+1.5-a0),LAM=.62;
+function sstep(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+const WN=260,WM=12;let wPhase=0,flow=true,curQ=7;
+function fillWave(g,ph){
+  const pos=g.attributes.position.array,amp=y=>.11-.055*sstep(yO,yI,y),rad=y=>.062-.042*sstep(yO,yI,y),px=y=>amp(y)*Math.sin(2*Math.PI*(y-ph)/LAM);let k=0;
+  for(let i=0;i<=WN;i++){
+    const y=-WL/2+WL*i/WN,h=.002,dx=(px(y+h)-px(y-h))/(2*h),l=Math.hypot(dx,1),n0=1/l,n1=-dx/l,r=rad(y),X=px(y);
+    for(let j=0;j<=WM;j++){const f=2*Math.PI*j/WM,cs=Math.cos(f)*r,sn=Math.sin(f)*r;pos[k++]=X+cs*n0;pos[k++]=y+cs*n1;pos[k++]=sn}}
+  g.attributes.position.needsUpdate=true}
+function waveGeo(){
+  const idx=[],col=[],A=new THREE.Color(0xb3121b),B=new THREE.Color(0xff9a45),c=new THREE.Color();
+  for(let i=0;i<=WN;i++){const y=-WL/2+WL*i/WN;c.copy(A).lerp(B,sstep(yO,yI+.2,y));for(let j=0;j<=WM;j++)col.push(c.r,c.g,c.b)}
+  for(let i=0;i<WN;i++)for(let j=0;j<WM;j++){const a=i*(WM+1)+j,b=a+WM+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute((WN+1)*(WM+1)*3,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);fillWave(g,0);return g}
+const wGeo=waveGeo(),wMat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.95,depthTest:false,side:THREE.DoubleSide});
+[[1,0],[-1,0],[0,1],[0,-1]].forEach(([nx,nz])=>{
+  const G=new THREE.Group(),wm=wMat.clone();G.userData={mat:wm,op:0};wallG[nx+','+nz]=G;scene.add(G);G.visible=false;
+  [-.95,0,.95].forEach(t=>[-.5,.5].forEach(yy=>{
+    const m=new THREE.Mesh(wGeo,wm);m.renderOrder=10;
+    if(nx){m.position.set(nx*WC,yy,t);m.rotation.z=nx>0?Math.PI/2:-Math.PI/2}
+    else{m.position.set(t,yy,nz*WC);m.rotation.x=nz>0?-Math.PI/2:Math.PI/2}
+    G.add(m);fluxWaves.push(m)}))});
+function updateWalls(dt){const sx=Math.sin(th)>=0?1:-1,sz=Math.cos(th)>=0?1:-1,f=1-Math.exp(-(dt||.016)*5);
+  for(const k in wallG){const G=wallG[k],u=G.userData,tg=(k===sx+',0'||k==='0,'+sz)?1:0;
+    u.op+=(tg-u.op)*f;if(Math.abs(tg-u.op)<.004)u.op=tg;u.mat.opacity=.95*u.op;G.visible=u.op>0}}
+function setFlux(q){curQ=q;const k=.55+.95*Math.min(1,q/26);fluxWaves.forEach(m=>m.scale.set(k,1,k))}
+
+// number labels
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function label(px,py,pz,sx,sy){
+  const c=document.createElement('canvas');c.width=512;c.height=200;const t=new THREE.CanvasTexture(c);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  s.position.set(px,py,pz);s.scale.set(sx,sy,1);s.renderOrder=20;scene.add(s);
+  return(l1,l2,col)=>{const x=c.getContext('2d');x.clearRect(0,0,512,200);x.fillStyle='rgba(255,255,255,.95)';rr(x,6,6,500,188,26);x.fill();
+    x.lineWidth=6;x.strokeStyle=col;x.stroke();x.fillStyle=col;x.textAlign='center';
+    x.font='600 42px "Times New Roman",Times,serif';x.fillText(l1,256,70);x.font='700 80px "Times New Roman",Times,serif';x.fillText(l2,256,155);t.needsUpdate=true}}
+
+let cur=D[4];
+const M=[[10.6,25.2],[13.5,25],[18.1,25.4],[24.1,26.4],[39,26.8]];
+function indoorAt(d){if(d<=M[0][0])return M[0][1];for(let k=1;k<M.length;k++)if(d<=M[k][0]){const a=M[k-1],b=M[k];return a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0])}return M[M.length-1][1]}
+function show(dT,src){const q=dT/R,i=indoorAt(dT),o=i+dT;
+  $('tO').textContent=o.toFixed(1)+' °C';$('tI').textContent=i.toFixed(1)+' °C';$('tQ').textContent=q.toFixed(2)+' W/m²';
+  $('res').textContent='q″ = '+dT.toFixed(1)+' / 1.4992 = '+q.toFixed(2)+' W/m²';
+  $('vT').textContent=dT.toFixed(1)+' K';$('vQ').textContent=q.toFixed(2)+' W/m²';
+  if(src!=='T')$('sT').value=dT;if(src!=='Q')$('sQ').value=q;
+  setFlux(q);
+  document.querySelectorAll('#gm button,#gp button').forEach(b=>b.classList.toggle('on',!!b._r&&Math.abs(b._r.dT-dT)<.005))}
+function select(r){cur=r;show(r.dT)}
+$('sT').addEventListener('input',e=>show(parseFloat(e.target.value),'T'));
+$('sQ').addEventListener('input',e=>show(parseFloat(e.target.value)*R,'Q'));
+D.forEach(r=>{const b=document.createElement('button');b.textContent=r.dT;b._r=r;if(r.p)b.className='pr';b.onclick=()=>select(r);$(r.p?'gp':'gm').appendChild(b)});
+
+{const fb=document.createElement('button');fb.type='button';fb.className='spin';fb.style.cssText='top:56px;right:12px';fb.textContent='⏸ Flow';fb.onclick=()=>{flow=!flow;fb.textContent=flow?'⏸ Flow':'▶ Flow'};$('v1').appendChild(fb)}
+let spin1=true;$('spin1').onclick=function(){spin1=!spin1;this.textContent=spin1?'⏸ Stop':'▶ Rotate'};
+const pts=new Map();let pd=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}});
+canvas.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
+  if(pts.size===1){th-=(e.clientX-o.clientX)*.007;ph=Math.min(1.5,Math.max(.3,ph-(e.clientY-o.clientY)*.007))}
+  pts.set(e.pointerId,e);
+  if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);rad=Math.min(22,Math.max(6,rad*pd/d));pd=d}});
+['pointerup','pointercancel'].forEach(n=>canvas.addEventListener(n,e=>pts.delete(e.pointerId)));
+canvas.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(22,Math.max(6,rad*(1+e.deltaY*.001)))},{passive:false});
+function resize(){const w=$('v1').clientWidth||innerWidth,h=$('v1').clientHeight||innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();select(cur);
+const clock=new THREE.Clock();
+(function loop(){const tt=clock.getElapsedTime(),dtc=Math.min(.1,tt-(window._lt||tt));window._lt=tt;sh.uT.value=tt;if(flow){wPhase+=dtc*(.2+curQ*.06);fillWave(wGeo,wPhase)}if(!pts.size&&spin1)th+=.0015;placeCam();updateWalls(dtc);renderer.render(scene,cam);requestAnimationFrame(loop)})();
+</script>
+<script>
+function plot(id,W,H,xr,yr,xl,yl,lines,dots){
+ const el=$(id),m={l:50,r:16,t:14,b:40},sx=x=>m.l+(x-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),sy=y=>H-m.b-(y-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);let s='';
+ for(let i=0;i<=5;i++){const x=xr[0]+(xr[1]-xr[0])*i/5,y=yr[0]+(yr[1]-yr[0])*i/5;
+  s+=`<line x1="${sx(x)}" y1="${m.t}" x2="${sx(x)}" y2="${H-m.b}" stroke="#eee"/><line x1="${m.l}" y1="${sy(y)}" x2="${W-m.r}" y2="${sy(y)}" stroke="#eee"/><text x="${sx(x)}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="#555">${+x.toPrecision(3)}</text><text x="${m.l-6}" y="${sy(y)+4}" text-anchor="end" font-size="12" fill="#555">${+y.toPrecision(3)}</text>`}
+ s+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="none" stroke="#999"/>`;
+ lines.forEach(l=>{let p='';for(let i=0;i<=80;i++){const x=xr[0]+(xr[1]-xr[0])*i/80,y=Math.min(yr[1],Math.max(yr[0],l.f(x)));p+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)}
+  s+=`<path d="${p}" fill="none" stroke="${l.c}" stroke-width="2.4" ${l.d?'stroke-dasharray="6 4"':''}/>`+(l.t?`<text x="${W-m.r-4}" y="${sy(Math.min(yr[1],Math.max(yr[0],l.f(xr[1]))))-6}" text-anchor="end" font-size="12" fill="${l.c}">${l.t}</text>`:'')});
+ dots.forEach(d=>{const r=sx(d.x)>W*.65;s+=`<circle cx="${sx(d.x)}" cy="${sy(d.y)}" r="5.5" fill="${d.c}"/><text x="${sx(d.x)+(r?-9:9)}" y="${sy(d.y)-9}" text-anchor="${r?'end':'start'}" font-size="13" fill="${d.c}">${d.t}</text>`});
+ s+=`<text x="${(W+m.l)/2}" y="${H-5}" text-anchor="middle" font-size="13" fill="#222">${xl}</text><text transform="translate(13 ${H/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="#222">${yl}</text>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s}
+const MR='#8b0f12',RD='#d11a1a',BL='#1f6fd6',V3=THREE.Vector3,sc3=[];
+function lab(sc,sx,sy){const c=document.createElement('canvas');c.width=512;c.height=200;const t=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(sx,sy,1);s.renderOrder=20;sc.add(s);
+ const f=(l1,l2,col)=>{const x=c.getContext('2d');x.clearRect(0,0,512,200);x.fillStyle='rgba(255,255,255,.95)';rr(x,6,6,500,188,26);x.fill();x.lineWidth=6;x.strokeStyle=col;x.stroke();x.fillStyle=col;x.textAlign='center';
+  [[l1,70,42,'600'],[l2,155,80,'700']].forEach(([tx,y,fs,wt])=>{x.font=wt+' '+fs+'px "Times New Roman",Times,serif';while(x.measureText(tx).width>470&&fs>20){fs-=3;x.font=wt+' '+fs+'px "Times New Roman",Times,serif'}x.fillText(tx,256,y)});t.needsUpdate=true};f.s=s;return f}
+function mk3(id,tx,ty,rad0,build,rs){const cv=$(id),r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0xffffff);sc.add(new THREE.AmbientLight(0xffffff,.85));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(3,6,4);sc.add(dl);
+ const o={th:.6,ph:1.1,rad:rs||rad0,ptr:0,spin:true},ctx={sc,cam:new THREE.PerspectiveCamera(45,1,.1,100),r,o,cv,tx,ty};
+ const P=new Map();let pd=0;const zm=f=>{o.rad=Math.min(rad0*2,Math.max(rad0*.12,o.rad*f))};o.zoom=zm;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,e);o.ptr=1;o.x=e.clientX;o.y=e.clientY;if(P.size===2){const[a,b]=[...P.values()];pd=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}});
+ cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,e);
+  if(P.size===2){const[a,b]=[...P.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pd>0)zm(pd/d);pd=d;return}
+  o.th-=(e.clientX-o.x)*.007;o.ph=Math.min(1.5,Math.max(.4,o.ph-(e.clientY-o.y)*.007));o.x=e.clientX;o.y=e.clientY});
+ ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,e=>{P.delete(e.pointerId);if(!P.size)o.ptr=0;else{const r=[...P.values()][0];o.x=r.clientX;o.y=r.clientY}}));
+ cv.addEventListener('wheel',e=>{e.preventDefault();o.rad=Math.min(rad0*2,Math.max(rad0*.12,o.rad*(1+e.deltaY*.001)))},{passive:false});
+ const pe=cv.parentElement;pe.style.position='relative';const sb=document.createElement('button');sb.type='button';sb.className='spin';sb.textContent='⏸ Stop';sb.onclick=()=>{o.spin=!o.spin;sb.textContent=o.spin?'⏸ Stop':'▶ Rotate'};pe.appendChild(sb);[['＋',.8,56],['－',1.25,96]].forEach(([t,f,top])=>{const zb=document.createElement('button');zb.type='button';zb.className='spin';zb.textContent=t;zb.style.cssText='top:'+(top-12+12)+'px;right:24px;width:34px;padding:5px 0;text-align:center';zb.onclick=()=>zm(f);pe.appendChild(zb)});
+ build(ctx);sc3.push(ctx)}
+const clk3=new THREE.Clock();
+(function lp3(){const t=clk3.getElapsedTime();sc3.forEach(c=>{const cv=c.cv;if(!cv.offsetParent)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+ if(c.w!==w||c.h!==h){c.w=w;c.h=h;c.r.setSize(w,h,false);c.cam.aspect=w/h;c.cam.updateProjectionMatrix()}
+ const o=c.o;if(!o.ptr&&o.spin)o.th+=.002;c.cam.position.set(c.tx+o.rad*Math.sin(o.ph)*Math.sin(o.th),c.ty+o.rad*Math.cos(o.ph),o.rad*Math.sin(o.ph)*Math.cos(o.th));c.cam.lookAt(c.tx,c.ty,0);c.tick&&c.tick(t);c.r.render(c.sc,c.cam)});requestAnimationFrame(lp3)})();
+function beam(col){return new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,12),new THREE.MeshBasicMaterial({color:col,transparent:true}))}
+function setBeam(m,a,b,r){const d=b.clone().sub(a),l=d.length();m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new V3(0,1,0),d.normalize());m.scale.set(r,l,r)}
+function swarm(n,col){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3),c=new Float32Array(n*3);g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ const m=new THREE.Points(g,new THREE.PointsMaterial(col?{color:col,size:.12}:{size:.13,vertexColors:true}));m.frustumCulled=false;const D=m.userData={n,p,c,u:[],v:[],ph:[],k:[],z:[]};
+ for(let i=0;i<n;i++){D.u.push(Math.random());D.v.push(Math.random());D.ph.push(Math.random()*6.283);D.k.push(.3+.7*Math.random());D.z.push((Math.random()-.5)*1.4)}return m}
+function box(col,op){const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:col,transparent:op<1,opacity:op,depthWrite:op>=1}));m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x2a2f3a,transparent:true,opacity:.35})));return m}
+
+/* 2 – solar radiation */
+const E2=[.04,.6,.3,.9],N2=['Aluminium foil','EPS','Unknown A','Unknown B'],S2=[];
+mk3('c2',0,1.2,11,ctx=>{const sc=ctx.sc;
+ N2.forEach((nm,i)=>{const x=-3.9+i*2.6;
+  const slab=new THREE.Mesh(new THREE.BoxGeometry(2,.3,2),new THREE.MeshStandardMaterial({color:i==1?0xf1efe6:0xcfd4dc,metalness:i==0?.85:0,roughness:i==0?.25:.9}));slab.position.x=x;
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({color:0xd11a1a,transparent:true,opacity:0,depthWrite:false}));glow.rotation.x=-Math.PI/2;glow.position.set(x,.17,0);
+  const inc=beam(0xf08a00),ref=beam(0xf08a00);setBeam(inc,new V3(x-1.7,2.7,0),new V3(x-.05,.18,0),.06);
+  const L=lab(sc,2.5,.98);L.s.position.set(x,3.6,0);sc.add(slab,glow,inc,ref);S2.push({x,slab,glow,inc,ref,L,e:0})});
+ ctx.tick=t=>S2.forEach((s,i)=>{s.inc.material.opacity=.7+.3*Math.sin(t*4-i);s.ref.material.opacity=(.12+.88*(1-s.e))*(.8+.2*Math.sin(t*4-i+1.5))})});
+function u2(){const ea=+$('ea').value,eb=+$('eb').value,eff=u=>1/(1/.04+1/u-1);E2[2]=ea;E2[3]=eb;$('eav').textContent=ea.toFixed(2);$('ebv').textContent=eb.toFixed(2);
+ $('o2').innerHTML=`<span class="bg">Aluminium: ε = <b>0.04</b> → ρ = <b>0.96</b></span><br><span class="bg">EPS: ε = <b>0.6</b> → ρ = <b>0.40</b></span><br>Unknown A: ρ = 1 − ${ea.toFixed(2)} = <b>${(1-ea).toFixed(2)}</b><br>Unknown B: ρ = 1 − ${eb.toFixed(2)} = <b>${(1-eb).toFixed(2)}</b><br>ε<sub>eff</sub> (foil + EPS) = <b>${eff(.6).toFixed(3)}</b><br>ε<sub>eff</sub> (foil + A) = <b>${eff(ea).toFixed(3)}</b>, (foil + B) = <b>${eff(eb).toFixed(3)}</b>`;
+ S2.forEach((s,i)=>{const e=E2[i],rho=1-e;s.e=e;if(i>1){const g=.88-.72*e;s.slab.material.color.setRGB(g,g,g*1.03)}s.glow.material.opacity=.85*e;
+  setBeam(s.ref,new V3(s.x+.05,.18,0),new V3(s.x+1.7,2.7,0),.02+.11*rho);s.L(`${N2[i]}  ε = ${e.toFixed(2)}`,`ρ = ${rho.toFixed(2)}`,i<2?MR:'#1a2030')});
+ plot('s2b',520,260,[0,1],[0,1],'Emissivity ε','Reflectivity ρ',[{f:x=>1-x,c:MR,t:'ρ = 1 − ε'}],[{x:.04,y:.96,c:MR,t:'foil'},{x:.6,y:.4,c:BL,t:'EPS'},{x:ea,y:1-ea,c:RD,t:'A'},{x:eb,y:1-eb,c:'#e07a00',t:'B'}])}
+
+/* 3 – air gap */
+const GC=0.22*Math.pow(0.72862/0.92862*9.32355e7,.28);
+const Lmax=(H,d)=>Math.pow(1/(GC*Math.pow(d,.28)*Math.pow(H,-.25)),1/1.09);
+const Nuf=(H,d,t)=>GC*Math.pow(d,.28)*Math.pow(t,1.09)*Math.pow(H,-.25);
+function gapOpt(H){const f=d=>{const L=Lmax(H,d);return 3.4*(3.5-d)-(0.025769/L*d+.5*0.038961*5.67e-8*((305.15**4-(305.15-d)**4)+(301.65**4-(301.65-d)**4)))};let a=.01,b=3.49;for(let i=0;i<60;i++){const c=(a+b)/2;f(c)>0?a=c:b=c}return{d:a,L:Lmax(H,a)}}
+const S3={st:{w:1,h:1,conv:false}};
+mk3('c3',0,0,10,ctx=>{const sc=ctx.sc;
+ S3.hot=box(0xd11a1a,1);S3.cold=box(0x1f6fd6,1);S3.air=box(0x9ccbff,.2);
+ S3.mx=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x8b0f12,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));S3.mx.rotation.y=Math.PI/2;
+ S3.pts=swarm(170);S3.lH=lab(sc,1.4,.55);S3.lS=lab(sc,1.8,.7);S3.lM=lab(sc,1.4,.55);sc.add(S3.hot,S3.cold,S3.air,S3.mx,S3.pts);
+ ctx.tick=t=>{if(S3.b){const g=S3goal();S3.cur=S3.cur==null?g:S3.cur+(g-S3.cur)*.14;if(Math.abs(g-S3.cur)>.0004||S3.dirty){S3draw(S3.cur);S3.dirty=0}}const{w,h,conv}=S3.st,P=S3.pts.userData;for(let i=0;i<P.n;i++){let x,y;
+  if(conv){const th=P.ph[i]+t*1.1,a=w/2*.85*P.k[i],b=h/2*.85*P.k[i];x=a*Math.cos(th);y=-b*Math.sin(th)}
+  else{x=(P.u[i]-.5)*(w-.1)+.015*Math.sin(t*6+P.ph[i]*3);y=(P.v[i]-.5)*(h-.1)+.015*Math.cos(t*5+P.ph[i]*2)}
+  const f=Math.min(1,Math.max(0,x/w+.5));P.p[i*3]=x+(S3.st.cx||0);P.p[i*3+1]=y;P.p[i*3+2]=P.z[i];P.c[i*3]=1-.88*f;P.c[i*3+1]=.2+.24*f;P.c[i*3+2]=.1+.74*f}
+  S3.pts.geometry.attributes.position.needsUpdate=true;S3.pts.geometry.attributes.color.needsUpdate=true}},5.5);
+function S3goal(){const b=S3.b,L=b.Lm*100,T=b.tc<2*L?2*L:b.tc*.25;return b.tc+(T-b.tc)*(S3.p||0)}
+function S3draw(td){const b=S3.b,Hc=b.Hc,Lm=b.Lm,ok=td<=Lm*100*1.0001,kx=.48,ky=.12,w=td*kx,h=Hc*ky,Lw=Lm*100*kx,xB=b.tc*kx/2,xR=xB-w,cx=xB-w/2;
+ Object.assign(S3.st,{w,h,conv:!ok,cx});
+ S3.hot.scale.set(.15,h,1.6);S3.hot.position.set(xR-.075,0,0);S3.cold.scale.set(.15,h,1.6);S3.cold.position.set(xB+.075,0,0);S3.air.scale.set(w,h,1.6);S3.air.position.set(cx,0,0);
+ S3.mx.scale.set(1.6,h+.3,1);S3.mx.position.set(xR+Lw,0,0);
+ S3.lH.s.position.set(xR-1.2,0,0);S3.lH('Gap height',`H = ${Hc.toFixed(1)} cm`,MR);
+ S3.lS.s.position.set(cx,h/2+.7,0);S3.lS(ok?'No convection (Nu \u2264 1)':'Convection (Nu > 1)',`t = ${td.toFixed(2)} cm`,ok?BL:RD);
+ S3.lM.s.position.set(xR+Lw,-h/2-.6,0);S3.lM('Max thickness',`${(Lm*100).toFixed(2)} cm`,MR)}
+function u3(){const rd=k=>{const x=parseFloat($(k+'N').value);return isFinite(x)&&x>0?x:+$(k).value};
+ const Hc=rd('gh'),d=rd('gd'),tc=rd('gt'),H=Hc/100,t=tc/100,Lm=Lmax(H,d),n=Nuf(H,d,t),o=gapOpt(H),ok=t<=Lm*1.0001;
+ $('o3').innerHTML=`Max thickness (Nu = 1): <b>${(Lm*100).toFixed(3)} cm</b> = ${(Lm*1000).toFixed(1)} mm<br>Nu at t = ${tc} cm: <b>${n.toFixed(3)}</b> (Nu ≤ 1 means still air)<br>Status: <b>${ok?'conduction only, no convection':'convection cells form'}</b><br>H / t<sub>max</sub> = <b>${(H/Lm).toFixed(1)}</b><br>Energy-balance optimum (7 K total, 2 stages): ΔT<sub>gap</sub> = <b>${o.d.toFixed(4)} K</b>, t = <b>${(o.L*100).toFixed(3)} cm</b>`;
+ S3.b={tc,Hc,Lm};S3.cur=S3goal();S3.dirty=1;
+ const xm=Math.max(30,Hc*1.1),tm=Math.max(6,tc*1.1);
+ plot('s3b',520,250,[2,xm],[0,Math.ceil(Lmax(xm/100,d)*100*1.15*10)/10],'Gap height H (cm)','Max thickness, Nu = 1 (cm)',[{f:x=>Lmax(x/100,d)*100,c:MR}],[{x:Hc,y:Lm*100,c:RD,t:(Lm*100).toFixed(2)+' cm'}]);
+ plot('s3c',520,250,[0.1,tm],[0,Math.max(3,Math.min(Nuf(H,d,tm/100)*1.05,30))],'Gap thickness t (cm)','Nusselt number Nu',[{f:x=>Nuf(H,d,x/100),c:MR},{f:()=>1,c:BL,d:1,t:'Nu = 1'}],[{x:tc,y:n,c:RD,t:'Nu = '+n.toFixed(2)}])}
+
+/* 4 – EPS and humidity */
+const psat=T=>610.94*Math.exp(17.625*T/(T+243.04));
+const S4={s:.3,nw:0,nd:0,nc:0};
+mk3('c4',0,0,9,ctx=>{const sc=ctx.sc;
+ S4.slab=box(0xf3f2ec,1);S4.wb=box(0xbcd8ff,.2);S4.db=box(0xeef3ff,.2);S4.w=swarm(320,0x1f6fd6);S4.d=swarm(320,0x3d6fb3);S4.x=swarm(40,0xd11a1a);
+ S4.lw=lab(sc,2.6,1.02);S4.ld=lab(sc,2.6,1.02);S4.ls=lab(sc,2.8,1.1);sc.add(S4.slab,S4.wb,S4.db,S4.w,S4.d,S4.x);
+ const mv=(m,xa,xb,cnt,t)=>{const D=m.userData;m.geometry.setDrawRange(0,cnt);for(let i=0;i<cnt;i++){D.p[i*3]=xa+(xb-xa)*(.5+.5*Math.sin(t*(.6+D.k[i]*.8)+D.ph[i]*2));D.p[i*3+1]=-.9+1.8*(.5+.5*Math.sin(t*(.5+D.u[i]*.7)+D.ph[i]*3));D.p[i*3+2]=D.z[i]*1.2*Math.cos(t*(.4+D.v[i]*.5))}m.geometry.attributes.position.needsUpdate=true};
+ ctx.tick=t=>{const s=S4.s;mv(S4.w,-s/2-2.4,-s/2,S4.nw,t);mv(S4.d,s/2,s/2+2.4,S4.nd,t);const D=S4.x.userData;S4.x.geometry.setDrawRange(0,S4.nc);
+  for(let i=0;i<S4.nc;i++){D.p[i*3]=-s/2+((D.u[i]+t*.25)%1)*s;D.p[i*3+1]=(D.v[i]-.5)*1.8;D.p[i*3+2]=D.z[i]}S4.x.geometry.attributes.position.needsUpdate=true}});
+function u4(){const T=+$('ht').value,rw=+$('hr').value,ri=+$('hi').value,Lm=+$('hl').value,mu=+$('hm').value,L=Lm/1000,ps=psat(T),dp=Math.max(0,rw-ri)/100*ps,dl=7.15e-5,g=m=>dl/m*dp/L;
+ $('htv').textContent=T.toFixed(1)+' °C';$('hrv').textContent=rw+' %';$('hiv').textContent=ri+' %';$('hlv').textContent=Lm+' mm';$('hmv').textContent=mu;
+ $('o4').innerHTML=`p<sub>sat</sub>(${T.toFixed(1)} °C) = <b>${ps.toFixed(0)} Pa</b><br>Wet side p<sub>v</sub> = <b>${(rw/100*ps).toFixed(0)} Pa</b>, dry side = <b>${(ri/100*ps).toFixed(0)} Pa</b><br>Δp = <b>${dp.toFixed(0)} Pa</b><br>g (µ = 1, still air) = <b>${g(1).toFixed(2)}</b> g/(m²·h)<br>g (µ = ${mu}) = <b>${g(mu).toFixed(2)}</b> g/(m²·h)<br><span style="font-size:12px;opacity:.85">Handout: Δp ≈ 601 Pa, L = 10 mm gives 4.3, 0.22 (µ = 20) and 0.06 (µ = 70). Humidity also raises λ of EPS from 0.037 to 0.03875 W/(m·K), +4.73 %.</span>`;
+ const s=Lm*.03,cap=Math.pow(10,0)*320/psat(50);S4.s=s;S4.slab.scale.set(s,2,2);S4.wb.scale.set(2.4,2,2);S4.wb.position.set(-s/2-1.2,0,0);S4.db.scale.set(2.4,2,2);S4.db.position.set(s/2+1.2,0,0);
+ S4.nw=Math.round(rw/100*ps*cap);S4.nd=Math.round(ri/100*ps*cap);S4.nc=dp>0?Math.min(40,Math.ceil(g(mu)*8)):0;
+ S4.lw.s.position.set(-s/2-1.2,1.75,0);S4.lw(`Wet side · RH ${rw} %`,`${(rw/100*ps).toFixed(0)} Pa`,BL);
+ S4.ld.s.position.set(s/2+1.2,1.75,0);S4.ld(`Dry side · RH ${ri} %`,`${(ri/100*ps).toFixed(0)} Pa`,'#3d6fb3');
+ S4.ls.s.position.set(0,-1.7,0);S4.ls(`EPS L = ${Lm} mm, µ = ${mu}`,`g = ${g(mu).toFixed(2)} g/(m²·h)`,RD);
+ plot('s4a',520,260,[0,50],[0,12500],'Temperature T (°C)','Vapour pressure (Pa)',[{f:psat,c:MR,t:'saturation, RH 100 %'},{f:x=>rw/100*psat(x),c:RD,d:1,t:'RH '+rw+' %'},{f:x=>ri/100*psat(x),c:BL,d:1,t:'RH '+ri+' %'}],[{x:T,y:ps,c:MR,t:ps.toFixed(0)+' Pa'}]);
+ const gm=(x,m)=>Math.max(0,x-ri)/100*ps*dl/m/L;
+ plot('s4b',520,260,[0,100],[0,Math.max(.1,gm(100,20),gm(100,mu))*1.1],'Relative humidity, wet side (%)','Vapour flux g (g/(m²·h))',[{f:x=>gm(x,20),c:MR,t:'µ = 20'},{f:x=>gm(x,70),c:BL,t:'µ = 70'},{f:x=>gm(x,mu),c:RD,d:1,t:'µ = '+mu}],[{x:rw,y:g(mu),c:RD,t:g(mu).toFixed(2)}])}
+
+const T5=[['Inner plywood',.5,0xb98a58,'5 mm'],['EPS foam',2.7,0xf5f4ef,'2.7 cm'],['Aluminium foil',.12,0xcdd2da,'0.02 cm'],['Air gap',2,0x9ccbff,'2 cm'],['Outer plywood',.5,0x8a5630,'5 mm']],S5={e:0,t:0,g:[],L:[],Y:[],p:-1,m:[],Em:[],sel:[0,0,0,0,0],auto:true,w:0};
+mk3('c5',0,0,46,ctx=>{const sc=ctx.sc,root=new THREE.Group(),HH=8,rE=5+T5[0][1],RJ=5+T5[0][1]+T5[1][1]+T5[2][1]+T5[3][1],E=new THREE.LineBasicMaterial({color:0x2a2f3a,transparent:true,opacity:.35});sc.add(root);let r=5,cum=0;
+ T5.forEach((l,i)=>{const t=l[1],b=r+t,bot=-HH/2-cum-t,g=new THREE.Group(),yc=(HH/2+bot+t)/2,hh=HH/2-bot-t;
+  const Em=E.clone(),m=new THREE.MeshStandardMaterial(i==3?{color:l[2],transparent:true,opacity:.28,depthWrite:false}:i==2?{color:l[2],metalness:.85,roughness:.3}:{color:l[2],roughness:.9});
+  const add=(w,h,d,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);k.position.set(x,y,z);k.add(new THREE.LineSegments(new THREE.EdgesGeometry(k.geometry),Em));g.add(k)};
+  if(i>0&&i<4){const q=RJ;add(q+rE,hh,t,(rE-q)/2,yc,r+t/2);add(t,hh,q+rE,-(r+t/2),yc,(rE-q)/2);add(q+rE,hh,t,(q-rE)/2,yc,-(r+t/2));add(t,hh,q+rE,r+t/2,yc,(q-rE)/2)}else{[1,-1].forEach(n=>{add(t,hh,2*b,n*(r+t/2),yc,0);add(2*r,hh,t,0,yc,n*(r+t/2))})}add(2*b,t,2*b,0,bot+t/2,0);
+  g.userData.k=4-i;root.add(g);S5.g.push(g);S5.m.push(m);S5.Em.push(Em);
+  const L=lab(sc,20,7.8);L(l[0],l[3],MR);root.add(L.s);L.s.visible=false;S5.L.push(L);S5.Y.push(yc);cum+=t;r=b});
+ S5.La=lab(sc,12,4.7);S5.La('Insulation layer','4.72 cm',MR);root.add(S5.La.s);S5.La.s.position.set(0,10,0);
+ ctx.tick=t=>{const dt=Math.min(.05,t-(S5.lt||t));S5.lt=t;const d=S5.t-S5.e;S5.e=Math.abs(d)<.002?S5.t:S5.e+d*Math.min(1,dt*3.2);if(S5.auto&&S5.e===S5.t){S5.w+=dt;if(S5.w>=5){S5.t=1-S5.t;S5.w=0}}else if(S5.e!==S5.t)S5.w=0;const e=S5.e,z=1-.38*e,cx=Math.cos(ctx.o.th),sx=-Math.sin(ctx.o.th);
+  root.scale.setScalar(z);root.position.y=-z*(-2.9+20.1*e);
+  S5.g.forEach(g=>g.position.y=e*10*g.userData.k);S5.L.forEach((L,i)=>{L.s.visible=e>.55;L.s.position.set(cx*25,S5.Y[i]+e*10*(4-i),sx*25)});S5.La.s.visible=e<.45;S5.La.s.position.set(cx*16.5,-2.9,sx*16.5);
+  const p=Math.round(e*100);if(p!==S5.p){S5.p=p;$('tr').value=p;$('trv').textContent=p+' %';$('bA').classList.toggle('on',p<2);$('bE').classList.toggle('on',p>98)}}});
+const man5=()=>{S5.auto=false;$('au').checked=false};
+$('bA').onclick=()=>{man5();S5.t=0};
+$('bE').onclick=()=>{man5();S5.t=1};
+$('tr').oninput=ev=>{man5();S5.e=S5.t=ev.target.value/100};
+$('au').onchange=ev=>{S5.auto=ev.target.checked;S5.w=0};
+function apply5(){const any=S5.sel.some(Boolean);S5.m.forEach((m,i)=>{const on=!any||S5.sel[i],air=i==3;m.transparent=air||!on;m.opacity=on?(air?(any?.6:.28):1):(air?.06:.1);m.depthWrite=on&&!air;m.needsUpdate=true;S5.Em[i].opacity=on?.35:.07})}
+document.querySelectorAll('#v5 [data-m]').forEach(c=>c.onchange=()=>{S5.sel[+c.dataset.m]=c.checked?1:0;apply5()});
+function setGap(k,v){$(k).value=v;$(k+'N').value=v;upd()}
+function upd(){u2();u3();u4()}
+['gh','gd','gt'].forEach(k=>{const r=$(k),n=$(k+'N');r.addEventListener('input',()=>{n.value=r.value});n.addEventListener('input',()=>{r.value=n.value})});
+document.querySelectorAll('.v input').forEach(i=>i.addEventListener('input',upd));
+let lastAn='v1';
+function go(id){if(id==='an')id=lastAn;if(id!=='v5')lastAn=id;document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',(x.dataset.v==='v5')===(id==='v5')));document.querySelectorAll('#sub button').forEach(x=>x.classList.toggle('on',x.dataset.v===id));document.body.classList.toggle('an',id!=='v5');if(id==='v1')resize();upd()}
+document.querySelectorAll('#nav button,#sub button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+upd();
+</script>
+<script>
+(function(){
+const lp=document.getElementById('lp');
+function lines(id,flip){const svg=document.getElementById(id);let h='';
+  for(let i=0;i<18;i++){const y=flip?800-(8+i*5.5):8+i*5.5,k=flip?-1:1,w=(.6+(i%4)*.35).toFixed(2),o=(.35+((i*37)%50)/100).toFixed(2);
+    h+='<path style="animation-delay:-'+(i*.4)+'s;animation-duration:'+(6+i%5)+'s" stroke-width="'+w+'" opacity="'+o+'" d="M-40 '+(y+k*60)+' C 300 '+(y-k*(30+i*9))+', 700 '+(y+k*(140+i*8))+', 1480 '+(y-k*(10+i*4))+'"/>'}
+  svg.innerHTML=h}
+lines('ln1',false);lines('ln2',true);
+const sec2=document.getElementById('lp2');
+new IntersectionObserver(es=>es.forEach(e=>sec2.classList.toggle('vis',e.isIntersecting)),{root:lp,threshold:.35}).observe(sec2);
+document.getElementById('lpHint').onclick=()=>sec2.scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{go(b.dataset.go);lp.classList.add('out')});
+document.getElementById('homeBtn').onclick=document.querySelector('.brand').onclick=()=>{lp.scrollTop=0;sec2.classList.remove('vis');lp.classList.remove('out')};
+})();
+</script>
+</body>
+</html>
